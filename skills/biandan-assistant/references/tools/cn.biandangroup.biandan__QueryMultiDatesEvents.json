@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "bundleName": "cn.biandangroup.biandan",
+  "toolName": "QueryMultiDatesEvents",
+  "pluginType": "Device",
+  "description": "查询便单APP中指定待办单在指定时间范围内的所有事项。startDate、endDate 格式为 YYYY-MM-DD HH:mm（本地时间）；folderName 没有分类信息时填“全部待办”。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "folderName": {
+        "type": "string",
+        "description": "待办单名称；没有分类信息时填全部待办"
+      },
+      "startDate": {
+        "type": "string",
+        "description": "查询开始时间，格式 YYYY-MM-DD HH:mm，例如 2026-10-22 00:00"
+      },
+      "endDate": {
+        "type": "string",
+        "description": "查询结束时间，格式 YYYY-MM-DD HH:mm，例如 2026-10-22 23:59"
+      }
+    },
+    "required": ["folderName", "startDate", "endDate"]
+  },
+  "deviceCommand": {
+    "template": {
+      "header": {
+        "namespace": "Common",
+        "name": "ActionAndResult"
+      },
+      "payload": {
+        "cardParam": {},
+        "executeParam": {
+          "executeMode": "background",
+          "intentName": "QueryMultiDatesEvents",
+          "bundleName": "cn.biandangroup.biandan",
+          "dimension": "",
+          "needUnlock": true,
+          "actionResponse": true,
+          "timeOut": 5,
+          "intentParam": {
+            "folderName": "#{arguments.folderName}",
+            "startDate": "#{arguments.startDate}",
+            "endDate": "#{arguments.endDate}"
+          },
+          "achieveType": "INTENT"
+        },
+        "responses": [
+          {
+            "resultCode": "",
+            "displayText": "",
+            "ttsText": ""
+          }
+        ],
+        "needUploadResult": true,
+        "noHalfPage": false,
+        "pageControlRelated": false
+      }
+    }
+  }
+}

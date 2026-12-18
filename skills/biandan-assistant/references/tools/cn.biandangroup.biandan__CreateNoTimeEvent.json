@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0",
+  "bundleName": "cn.biandangroup.biandan",
+  "toolName": "CreateNoTimeEvent",
+  "pluginType": "Device",
+  "description": "在便单APP中创建无时间范围的待办事项（响应“创建一个买牛奶的待办”等意图）。带时间的事项用 CreateNewEvent；带提醒用 CreateRemindEvent。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "事项名称；使用用户已知的动宾短语、名词短语或主谓宾陈述句。"
+      },
+      "folderName": {
+        "type": "string",
+        "description": "待办单名称；可为全部待办、未分类、我的收藏、重要待办或用户明确说出的名称；无明确分类时填“未分类”。"
+      }
+    },
+    "required": ["name", "folderName"]
+  },
+  "deviceCommand": {
+    "template": {
+      "header": {
+        "namespace": "Common",
+        "name": "ActionAndResult"
+      },
+      "payload": {
+        "cardParam": {},
+        "executeParam": {
+          "executeMode": "background",
+          "intentName": "CreateNewEvent",
+          "bundleName": "cn.biandangroup.biandan",
+          "dimension": "",
+          "needUnlock": true,
+          "actionResponse": true,
+          "timeOut": 5,
+          "intentParam": {
+            "name": "#{arguments.name}",
+            "folderName": "#{arguments.folderName}",
+            "haveNoTime": true,
+            "isLoop": false,
+            "isRemind": false,
+            "isImportant": false,
+            "isUrgency": false
+          },
+          "achieveType": "INTENT"
+        },
+        "responses": [
+          {
+            "resultCode": "",
+            "displayText": "",
+            "ttsText": ""
+          }
+        ],
+        "needUploadResult": true,
+        "noHalfPage": false,
+        "pageControlRelated": false
+      }
+    }
+  }
+}

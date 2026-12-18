@@ -1,0 +1,34 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "get_company_basic_profile",
+  "description": "获取公司基础画像，聚合基础登记、简介、标签、规模和 Logo，返回 Markdown；联系方式、历史曾用名、地址坐标和所在园区按会员权益返回，正式期需 VIP。优先传 company_name；company_id 仅在没有准确企业名称时使用。 （免费会员可用） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "company_id": {
+        "type": "String",
+        "description": "企业 ID 字符串（不推荐作为常规主体参数；仅无准确企业名称时使用）；同时提供 company_name 时默认使用 company_name 调用内部接口"
+      },
+      "company_name": {
+        "type": "String",
+        "description": "企业名称（强烈推荐；从 search_companies 候选表复制精确企业名称；同时提供 company_id 时默认使用 company_name 调用内部接口）"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

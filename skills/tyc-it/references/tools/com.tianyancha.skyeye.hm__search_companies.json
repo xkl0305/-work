@@ -1,0 +1,40 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "search_companies",
+  "description": "搜索公司候选列表，用于从企业名称、简称、统一社会信用代码等关键词中锚定目标企业，返回 Markdown 候选表。确认目标后，基础工商、简介、标签、规模和 Logo 等简单基础信息直接用 get_company_basic_profile，联系方式、曾用名、地址坐标和园区按会员权益返回；优先复制候选表企业名称传 company_name；集团/关联结构用 get_group_info 或 get_company_group_profile；高管、创始人、核心团队等人员问题用 get_company_people，指定人员后用 get_person_profile 或 get_person_risk_profile。股权、司法诉讼、风险、经营公示、知识产权、历史、财务/上市、招投标、舆情等其他专项维度，先用 get_company_capabilities 获取真实 tool_name；调用 get_company_capabilities 时必须传候选表中的 company_id，建议同时传 company_name 用于展示和后续主体参数；拿到真实 tool_name 后，根据用户需求和工具描述充分调用必要工具，优先用 call_tool 单步查询，低依赖事实补齐才用 call_tools_batch，后续公司维度调用仍优先复制候选表企业名称传 company_name。 （免费会员可用） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "page": {
+        "type": "Double",
+        "description": "页码（可选，默认 1）"
+      },
+      "query": {
+        "type": "String",
+        "description": "企业名称、简称、统一社会信用代码或其他可检索关键词"
+      },
+      "page_size": {
+        "type": "Double",
+        "description": "每页大小（可选，默认 20，常见上限 100）"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

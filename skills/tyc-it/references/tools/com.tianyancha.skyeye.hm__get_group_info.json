@@ -1,0 +1,38 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "get_group_info",
+  "description": "轻量识别公司所属集团，返回集团基本信息、groupUUID、主公司和疑似实际控制人。输入 company_name、company_id 或 group_id 三选一；同时提供 company_name 和 company_id 时默认使用 company_name 调用内部接口。若要继续查询集团成员、集团对外投资和集团投资方，请用 get_company_group_profile。 （需VIP） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "company_id": {
+        "type": "String",
+        "description": "企业 ID 字符串（可选；来自 search_companies 结果 items[*].id，必须保持原始字符串格式、不要改写为科学计数法）；同时提供 company_name 时默认使用 company_name 调用内部接口"
+      },
+      "company_name": {
+        "type": "String",
+        "description": "企业名称（可选，推荐；同时提供 company_id 时默认使用 company_name 调用内部接口）"
+      },
+      "group_id": {
+        "type": "String",
+        "description": "集团 ID（可选；即本工具及 get_company_group_profile 返回中的 groupUUID 字段，用于直接查询已知集团）"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

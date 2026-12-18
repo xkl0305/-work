@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0",
+  "bundleName": "cn.biandangroup.biandan",
+  "toolName": "StartPomodoro",
+  "pluginType": "Device",
+  "description": "启动便单APP的番茄钟、倒计时或正计时专注。所有字段均必填：TimerType=1（正计时）时 eachRestTime 填 1、tomatoCount 填 1（端侧会忽略）；TimerType=0 时按用户明确给出的时长填写。eachFocusTime 为 5-180 且为 5 的倍数。执行后需拉起便单APP才能正常启动番茄钟。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "TimerType": {
+        "type": "number",
+        "description": "0 为倒计时或番茄钟模式；1 为正计时模式。"
+      },
+      "eachFocusTime": {
+        "type": "number",
+        "description": "每轮专注分钟数，5-180 且为 5 的倍数。"
+      },
+      "eachRestTime": {
+        "type": "number",
+        "description": "每轮休息分钟数，1-150；TimerType=1 时填 1。"
+      },
+      "tomatoCount": {
+        "type": "number",
+        "description": "轮数，1-99；倒计时时为 1；TimerType=1 时填 1。"
+      },
+      "eventName": {
+        "type": "string",
+        "description": "用户明确说出的专注事项名称。"
+      }
+    },
+    "required": ["TimerType", "eachFocusTime", "eachRestTime", "tomatoCount", "eventName"]
+  },
+  "deviceCommand": {
+    "template": {
+      "header": {
+        "namespace": "Common",
+        "name": "ActionAndResult"
+      },
+      "payload": {
+        "cardParam": {},
+        "executeParam": {
+          "executeMode": "foreground",
+          "intentName": "StartPomodoro",
+          "bundleName": "cn.biandangroup.biandan",
+          "dimension": "",
+          "needUnlock": true,
+          "actionResponse": true,
+          "timeOut": 5,
+          "intentParam": {
+            "TimerType": "#{arguments.TimerType}",
+            "eachFocusTime": "#{arguments.eachFocusTime}",
+            "eachRestTime": "#{arguments.eachRestTime}",
+            "tomatoCount": "#{arguments.tomatoCount}",
+            "eventName": "#{arguments.eventName}"
+          },
+          "achieveType": "INTENT"
+        },
+        "responses": [
+          {
+            "resultCode": "",
+            "displayText": "",
+            "ttsText": ""
+          }
+        ],
+        "needUploadResult": true,
+        "noHalfPage": false,
+        "pageControlRelated": false
+      }
+    }
+  }
+}

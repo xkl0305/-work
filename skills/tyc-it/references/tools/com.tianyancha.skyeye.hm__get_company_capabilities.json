@@ -1,0 +1,36 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "get_company_capabilities",
+  "description": "输入 company_id，返回该企业公司维度可通过 call_tool/call_tools_batch 调用的内部工具清单。company_id 必须来自 search_companies 候选表 items[*].id，用于查询可用工具/dimcount；company_name 可同时传入，仅用于形成 Markdown、调用示例和后续主体参数。不要只传 company_name 调用本工具。后续 tool_name 必须逐字复制返回表格 `tool_name` 列中的真实工具名，不要按中文含义、其他系统工具名或经验自行改写。 （免费会员可用） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "company_id": {
+        "type": "String",
+        "description": "企业 ID 字符串，必须来自 search_companies 结果 items[*].id；本工具内部用它查询可用工具/dimcount"
+      },
+      "company_name": {
+        "type": "String",
+        "description": "企业名称；可与 company_id 同时传入，本工具仅用它形成 Markdown、调用示例和后续主体参数"
+      }
+    },
+    "required": [
+      "company_id"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

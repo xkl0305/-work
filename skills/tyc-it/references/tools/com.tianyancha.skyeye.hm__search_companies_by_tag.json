@@ -1,0 +1,52 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "search_companies_by_tag",
+  "description": "按标签名称、行业代码和地区代码搜索公司，返回 Markdown 候选列表；未传 tag 时使用 query 作为标签名称，industry/region 至少提供一个。 （需VIP） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "page": {
+        "type": "Double",
+        "description": "页码（可选，默认 1）"
+      },
+      "industry": {
+        "type": "String",
+        "description": "行业代码（可选；GB/T 4754 categoryGuobiao；与 region 至少提供一个）"
+      },
+      "tag": {
+        "type": "String",
+        "description": "标签名称（可选；不传时使用 query）"
+      },
+      "region": {
+        "type": "String",
+        "description": "地区代码（可选；areaCode，例如 00110101；与 industry 至少提供一个）"
+      },
+      "page_size": {
+        "type": "Double",
+        "description": "每页大小（可选，默认 20，常见上限 100）"
+      },
+      "query": {
+        "type": "String",
+        "description": "标签名称关键词（必填；未传 tag 时作为标签名称使用）"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

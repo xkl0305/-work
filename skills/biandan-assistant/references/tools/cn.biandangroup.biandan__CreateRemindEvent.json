@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0",
+  "bundleName": "cn.biandangroup.biandan",
+  "toolName": "CreateRemindEvent",
+  "pluginType": "Device",
+  "description": "在便单APP中创建带提醒的定时待办事项（响应“明天9点提醒我提交报告”等意图）。时间格式为 YYYY-MM-DD HH:mm（本地时间）。无需提醒的普通定时事项用 CreateNewEvent；无时间事项用 CreateNoTimeEvent。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "事项名称；使用用户已知的动宾短语、名词短语或主谓宾陈述句。"
+      },
+      "folderName": {
+        "type": "string",
+        "description": "待办单名称；可为全部待办、未分类、我的收藏、重要待办或用户明确说出的名称；无明确分类时填“未分类”。"
+      },
+      "validStartTime": {
+        "type": "string",
+        "description": "有效时间开始，格式 YYYY-MM-DD HH:mm；时间点事项与 validEndTime 相同。"
+      },
+      "validEndTime": {
+        "type": "string",
+        "description": "有效时间结束，格式 YYYY-MM-DD HH:mm；不得早于 validStartTime。"
+      },
+      "remindDateTime": {
+        "type": "string",
+        "description": "提醒时间，格式 YYYY-MM-DD HH:mm；不得晚于 validStartTime。"
+      }
+    },
+    "required": ["name", "folderName", "validStartTime", "validEndTime", "remindDateTime"]
+  },
+  "deviceCommand": {
+    "template": {
+      "header": {
+        "namespace": "Common",
+        "name": "ActionAndResult"
+      },
+      "payload": {
+        "cardParam": {},
+        "executeParam": {
+          "executeMode": "background",
+          "intentName": "CreateNewEvent",
+          "bundleName": "cn.biandangroup.biandan",
+          "dimension": "",
+          "needUnlock": true,
+          "actionResponse": true,
+          "timeOut": 5,
+          "intentParam": {
+            "name": "#{arguments.name}",
+            "folderName": "#{arguments.folderName}",
+            "haveNoTime": false,
+            "validStartTime": "#{arguments.validStartTime}",
+            "validEndTime": "#{arguments.validEndTime}",
+            "isLoop": false,
+            "isRemind": true,
+            "remindDateTime": "#{arguments.remindDateTime}",
+            "isImportant": false,
+            "isUrgency": false
+          },
+          "achieveType": "INTENT"
+        },
+        "responses": [
+          {
+            "resultCode": "",
+            "displayText": "",
+            "ttsText": ""
+          }
+        ],
+        "needUploadResult": true,
+        "noHalfPage": false,
+        "pageControlRelated": false
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "call_tool",
+  "description": "单次调用指定公司的内部业务工具，用于获取某个公司维度数据。主体参数优先传 company_name；不要仅因为 search_companies 返回了 id 就改用 company_id，company_id 仅在没有准确企业名称时使用。tool_name 必须逐字复制 get_company_capabilities 返回表格 `tool_name` 列中的真实工具名；不要翻译、改写、猜测或使用其他系统工具名。必须传入 company_name 或 company_id、tool_name；同时提供 company_name 和 company_id 时默认使用 company_name 调用内部接口。默认参数不是可省略参数；列表工具必须在 arguments 中显式传 page/page_size（使用参数表给出的默认值即可），特殊工具按参数表传 person_name、id 等字段。详情工具必须先从前置列表拿到 id/编号，不能用 page/page_size 代替。 权益说明：具体要求以 tool_name 为准；受限工具会明确提示需 VIP 或 SVIP。 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "tool_name": {
+        "type": "String",
+        "description": "内部工具名；必须逐字复制 get_company_capabilities 返回表格 `tool_name` 列中的真实名称"
+      },
+      "company_id": {
+        "type": "String",
+        "description": "企业 ID 字符串（不推荐作为常规主体参数；仅无准确企业名称时使用）；同时提供 company_name 时默认使用 company_name 调用内部接口"
+      },
+      "arguments": {
+        "type": "Object",
+        "description": "传给内部工具的参数对象；默认参数不是可省略参数，列表工具请显式传 page/page_size，人员、详情等维度按需传 person_name、id 或其他特殊参数；不得包含 company_id、company_name、searchKey、query 等主体定位参数。"
+      },
+      "company_name": {
+        "type": "String",
+        "description": "企业名称（强烈推荐；从 search_companies 候选表或 get_company_capabilities 元信息复制精确企业名称；同时提供 company_id 时默认使用 company_name 调用内部接口）"
+      }
+    },
+    "required": [
+      "tool_name",
+      "arguments"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

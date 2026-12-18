@@ -1,0 +1,56 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "search_bids",
+  "description": "跨公司搜索招投标和资产处置信息，返回 Markdown 候选列表；也适用于破产重整招募公告、重整投资人资格拍卖、司法拍卖、管理人公告、资产处置公告。 （免费会员可用） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "page": {
+        "type": "Double",
+        "description": "页码（可选，默认 1）"
+      },
+      "bid_type": {
+        "type": "String",
+        "description": "公告类型（可选；支持 1/招标预告、2/招标公告、3/招标变更、4/中标结果）"
+      },
+      "purchaser": {
+        "type": "String",
+        "description": "采购人（可选；提供后使用该值作为关键词，并按采购人字段搜索；不是与 query 叠加的二次过滤）"
+      },
+      "page_size": {
+        "type": "Double",
+        "description": "每页大小（可选，默认 20，常见上限 100）"
+      },
+      "publish_end_time": {
+        "type": "String",
+        "description": "发布结束日期（可选，格式 YYYY-MM-DD）"
+      },
+      "query": {
+        "type": "String",
+        "description": "招投标标题、采购人或供应商关键词（必填）；可使用“公司名 + 重整/招募/竞买/投资人资格/破产/司法拍卖/资产处置”等组合词"
+      },
+      "publish_start_time": {
+        "type": "String",
+        "description": "发布开始日期（可选，格式 YYYY-MM-DD）"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

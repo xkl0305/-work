@@ -1,0 +1,40 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "get_person_risk_profile",
+  "description": "获取某公司某人员的风险画像，聚合风险总览、失信、被执行、限制消费、终本案件、司法协助等信息，返回 Markdown。 （需SVIP） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "company_id": {
+        "type": "String",
+        "description": "企业 ID 字符串，来自 search_companies 结果 items[*].id，不要改写为科学计数法；同时提供 company_name 时默认使用 company_name 调用内部接口"
+      },
+      "person_name": {
+        "type": "String",
+        "description": "公司人员姓名"
+      },
+      "company_name": {
+        "type": "String",
+        "description": "企业名称（推荐；同时提供 company_id 时默认使用 company_name 调用内部接口）"
+      }
+    },
+    "required": [
+      "person_name"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

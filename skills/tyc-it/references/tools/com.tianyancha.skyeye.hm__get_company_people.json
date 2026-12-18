@@ -1,0 +1,34 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "get_company_people",
+  "description": "获取公司人员列表，聚合主要人员、上市公司董监高、核心团队、建筑注册人员、私募基金高管，适合创始人、高管、核心团队和人员关系追踪，返回 Markdown。 （需VIP） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "company_name": {
+        "type": "String",
+        "description": "企业名称（推荐；同时提供 company_id 时默认使用 company_name 调用内部接口）"
+      },
+      "company_id": {
+        "type": "String",
+        "description": "企业 ID 字符串，来自 search_companies 结果 items[*].id，不要改写为科学计数法；同时提供 company_name 时默认使用 company_name 调用内部接口"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

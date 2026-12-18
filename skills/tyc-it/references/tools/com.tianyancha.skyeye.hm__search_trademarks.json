@@ -1,0 +1,48 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "search_trademarks",
+  "description": "跨公司搜索商标，返回 Markdown 候选列表。 （需VIP） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "page_size": {
+        "type": "Double",
+        "description": "每页大小（可选，默认 20，常见上限 100）"
+      },
+      "page": {
+        "type": "Double",
+        "description": "页码（可选，默认 1）"
+      },
+      "applicant": {
+        "type": "String",
+        "description": "申请人（可选；提供后使用该值作为关键词，并按申请人字段搜索；不是与 query 叠加的二次过滤）"
+      },
+      "query": {
+        "type": "String",
+        "description": "商标名称、注册号或申请人关键词（必填）"
+      },
+      "int_cls": {
+        "type": "String",
+        "description": "国际分类（可选）"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

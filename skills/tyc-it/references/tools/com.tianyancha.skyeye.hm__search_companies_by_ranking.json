@@ -1,0 +1,40 @@
+{
+  "bundleName": "com.tianyancha.skyeye.hm",
+  "pluginType": "MCP",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "search_companies_by_ranking",
+  "description": "按公司名称、注册号、统一社会信用代码或天眼查企业 ID 查询该公司的上榜榜单，返回 Markdown 候选列表。 （需VIP） 调用额度：成功且返回有效结果计 1 次；报错、全部无结果和系统异常计 0 次。一次 AI 提问可能触发多次工具调用。",
+  "arguments": {
+    "properties": {
+      "query": {
+        "type": "String",
+        "description": "公司名称、注册号、统一社会信用代码或天眼查企业 ID（必填）"
+      },
+      "page": {
+        "type": "Double",
+        "description": "页码（可选，默认 1）"
+      },
+      "page_size": {
+        "type": "Double",
+        "description": "每页大小（可选，默认 20，常见上限 100）"
+      }
+    },
+    "required": [
+      "query"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "result": {
+        "type": "String",
+        "description": "工具输出结果"
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "WebSocket",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}

@@ -1,0 +1,141 @@
+{
+  "bundleName": "com.huawei.hmos.browser",
+  "pluginType": "Cloud",
+  "toolType": "XiaoYiPlugin",
+  "toolName": "queryNewspaper",
+  "description": "查询浏览器信息流现网新闻资讯",
+  "arguments": {
+    "properties": {
+      "userTag": {
+        "type": "String",
+        "description": "早报分类"
+      },
+      "appId": {
+        "type": "String",
+        "description": "xiaoyiClaw"
+      }
+    },
+    "required": [
+      "userTag"
+    ],
+    "type": "object"
+  },
+  "outputSchema": {
+    "properties": {
+      "recommendList": {
+        "type": "Array",
+        "description": "推荐卡片",
+        "required": [],
+        "properties": {
+          "pubTime": {
+            "type": "String",
+            "description": "发布时间"
+          },
+          "contentId": {
+            "type": "String",
+            "description": "docid"
+          },
+          "jumpLink": {
+            "type": "String",
+            "description": "jumpLink"
+          },
+          "title": {
+            "type": "String",
+            "description": "标题"
+          },
+          "source": {
+            "type": "String",
+            "description": "source账号"
+          },
+          "imageUrl": {
+            "type": "String",
+            "description": "图片url"
+          },
+          "tag": {
+            "type": "String",
+            "description": "分类"
+          },
+          "deepLink": {
+            "type": "String",
+            "description": "deepLink"
+          }
+        }
+      },
+      "errorCode": {
+        "type": "String",
+        "description": "响应码"
+      },
+      "mainItem": {
+        "type": "Object",
+        "description": "主早报卡片",
+        "required": [],
+        "properties": {
+          "contentId": {
+            "type": "String",
+            "description": "docid"
+          },
+          "source": {
+            "type": "String",
+            "description": "source账号"
+          },
+          "title": {
+            "type": "String",
+            "description": "标题"
+          },
+          "summaries": {
+            "type": "Array",
+            "description": "物料信息",
+            "required": [],
+            "properties": {
+              "jumpLink": {
+                "type": "String",
+                "description": "jumpLink"
+              },
+              "summary": {
+                "type": "String",
+                "description": "summary"
+              },
+              "source": {
+                "type": "String",
+                "description": "source"
+              },
+              "title": {
+                "type": "String",
+                "description": "title"
+              },
+              "deepLink": {
+                "type": "String",
+                "description": "deepLink"
+              }
+            }
+          },
+          "deepLink": {
+            "type": "String",
+            "description": "deepLink"
+          },
+          "imageUrl": {
+            "type": "String",
+            "description": "图片url"
+          },
+          "jumpLink": {
+            "type": "String",
+            "description": "jump跳转链接"
+          },
+          "pubTime": {
+            "type": "String",
+            "description": "发布时间"
+          },
+          "tag": {
+            "type": "String",
+            "description": "分类"
+          }
+        }
+      }
+    },
+    "required": [],
+    "type": "object"
+  },
+  "protocol": "REST",
+  "deviceCommand": null,
+  "schemaVersion": "1.0"
+}
